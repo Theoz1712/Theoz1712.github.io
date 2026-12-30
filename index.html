@@ -706,6 +706,16 @@
       .contact-grid { grid-template-columns: 1fr; }
       .server-card { grid-template-columns: 1fr; }
     }
+    #survival .game-shot { display: block; margin: 0 0 16px; border-radius: 9px; overflow: hidden; border: 1px solid var(--border); }
+    #survival .game-shot:hover { border-color: var(--gold); }
+    #survival .game-shot img { width: 100%; height: auto; display: block; }
+    #survival, #survival article { scroll-margin-top: 85px; }
+    #survival .project-top { flex-wrap: wrap; gap: 10px; }
+    #survival details { margin: 0 0 18px; font-size: .88rem; line-height: 1.65; }
+    #survival summary { cursor: pointer; color: var(--gold); }
+    #survival details p { margin-top: 10px; color: var(--muted); }
+    #survival code { display: block; margin-top: 12px; color: var(--gold-light); overflow-wrap: anywhere; }
+    #survival summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   </style>
 </head>
 
@@ -822,6 +832,7 @@
   <!-- ── Projects Section ── -->
   <section id="projects">
     <h2>Featured Projects</h2>
+    <p class="project-desc"><a href="#survival">Jump to Survival &amp; SkyBlock ↓</a></p>
     <div class="projects-list">
 
       <!-- RadioMod -->
@@ -919,6 +930,133 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <section id="survival">
+    <h2>Survival &amp; SkyBlock</h2>
+    <p class="project-desc">Three Paper plugins and three Forge client mods. Open a screenshot for a full-size view, explore each demo or browse the <a href="projects-v1.json">project API (JSON v1)</a>.</p>
+    <div class="projects-list">
+
+      <article class="project-card" id="tradepost">
+        <div>
+          <div class="project-top">
+            <div class="project-name"><span class="project-icon" aria-hidden="true">📦</span><h3>TradePost</h3></div>
+            <span class="badge badge-done">Plugin</span>
+          </div>
+          <a class="game-shot" href="tradepost.png" target="_blank" rel="noopener" aria-label="View full TradePost screenshot in a new tab">
+            <img src="tradepost.png" width="1280" height="720" loading="lazy" alt="TradePost in Minecraft — Player trading">
+          </a>
+          <p class="project-desc">Order materials from other players and reserve the payment in emeralds. A supplier can deliver while the buyer is offline. Both players collect their items when they have room.</p>
+          <details>
+            <summary>Demo &amp; testing</summary>
+            <code>/comanda cer OAK_LOG 8 3</code>
+            <p>Request eight oak logs for three emeralds total. A second player checks /comanda lista and delivers the order by ID. Both use /comanda sold to check their balance.</p>
+            <p>Simulated players tested duplicate deliveries, cancellations and balances after a restart. Normal restarts were tested. A crash between saving the order and the inventory could leave them out of sync.</p>
+          </details>
+        </div>
+        <div class="project-tags"><span class="tag">Paper 1.21.4</span><span class="tag">Java 21</span><span class="tag">Player trading</span></div>
+      </article>
+
+      <article class="project-card" id="dayharvest">
+        <div>
+          <div class="project-top">
+            <div class="project-name"><span class="project-icon" aria-hidden="true">🌾</span><h3>DayHarvest</h3></div>
+            <span class="badge badge-done">Plugin</span>
+          </div>
+          <a class="game-shot" href="dayharvest.png" target="_blank" rel="noopener" aria-label="View full DayHarvest screenshot in a new tab">
+            <img src="dayharvest.png" width="1280" height="720" loading="lazy" alt="DayHarvest in Minecraft — Daily quests">
+          </a>
+          <p class="project-desc">Three daily contracts give players a reason to use their surplus crops and building materials. Each player can complete each contract once before the next UTC reset.</p>
+          <details>
+            <summary>Demo &amp; testing</summary>
+            <code>/zilnic lista</code>
+            <p>Check the first contract and turn in its materials with /zilnic livreaza 1 for two or three emeralds.</p>
+            <p>Tests with simulated players covered full inventories and repeat claims after a restart. The midnight rollover was not tested.</p>
+          </details>
+        </div>
+        <div class="project-tags"><span class="tag">Paper 1.21.4</span><span class="tag">Java 21</span><span class="tag">Daily quests</span></div>
+      </article>
+
+      <article class="project-card" id="skyworks">
+        <div>
+          <div class="project-top">
+            <div class="project-name"><span class="project-icon" aria-hidden="true">🏝️</span><h3>SkyWorks</h3></div>
+            <span class="badge badge-done">Plugin</span>
+          </div>
+          <a class="game-shot" href="skyworks.png" target="_blank" rel="noopener" aria-label="View full SkyWorks screenshot in a new tab">
+            <img src="skyworks.png" width="1280" height="720" loading="lazy" alt="SkyWorks in Minecraft — SkyBlock">
+          </a>
+          <p class="project-desc">Build a shared platform, workshop and beacon through team contributions. Each stage takes only what it needs and gives every contributor a personal reward.</p>
+          <details>
+            <summary>Demo &amp; testing</summary>
+            <code>/santier creez Atlas</code>
+            <p>Invite a teammate with /santier invit. Offer 16 and then 20 cobblestone toward the first goal of 32. The second player keeps four blocks.</p>
+            <p>Simulated players tested single-use invitations, the first milestone and repeat claims. Teams are managed manually. Progress does not place blocks or sync island membership.</p>
+          </details>
+        </div>
+        <div class="project-tags"><span class="tag">Paper 1.21.4</span><span class="tag">Java 21</span><span class="tag">SkyBlock</span></div>
+      </article>
+
+      <article class="project-card" id="planlocal">
+        <div>
+          <div class="project-top">
+            <div class="project-name"><span class="project-icon" aria-hidden="true">📐</span><h3>PlanLocal</h3></div>
+            <span class="badge badge-done">Client mod</span>
+          </div>
+          <a class="game-shot" href="planlocal.png" target="_blank" rel="noopener" aria-label="View full PlanLocal screenshot in a new tab">
+            <img src="planlocal.png" width="1280" height="720" loading="lazy" alt="PlanLocal in Minecraft — Building">
+          </a>
+          <p class="project-desc">Mark two corners, save a local blueprint and project it onto a new site. Cyan outlines show missing blocks. Orange marks a mismatch. Each outline disappears as you build.</p>
+          <details>
+            <summary>Demo &amp; testing</summary>
+            <code>/planlocal salveaza cabin</code>
+            <p>Mark opposite corners with /planlocal a and /planlocal b before saving. Check /planlocal materiale, then aim at the ground and run /planlocal aici.</p>
+            <p>11 logic checks covered file validation, counts and a 4,096-block round trip. Manual placement only. Plans store block types and offsets, without inventories or orientation. The projection was verified in a local world.</p>
+          </details>
+        </div>
+        <div class="project-tags"><span class="tag">Forge 1.20.1</span><span class="tag">Java 17</span><span class="tag">Building</span></div>
+      </article>
+
+      <article class="project-card" id="framecalm">
+        <div>
+          <div class="project-top">
+            <div class="project-name"><span class="project-icon" aria-hidden="true">📊</span><h3>FrameCalm</h3></div>
+            <span class="badge badge-done">Client mod</span>
+          </div>
+          <a class="game-shot" href="framecalm.png" target="_blank" rel="noopener" aria-label="View full FrameCalm screenshot in a new tab">
+            <img src="framecalm.png" width="1280" height="720" loading="lazy" alt="FrameCalm in Minecraft — Rendering">
+          </a>
+          <p class="project-desc">Monitor FPS and toggle an Eco mode that temporarily skips entity shadows and vanilla clouds. The original options return at the end of each frame.</p>
+          <details>
+            <summary>Demo &amp; testing</summary>
+            <code>/framecalm eco</code>
+            <p>Compare the same view with animals and clouds, then switch back with /framecalm normal. Fabulous graphics retain clouds.</p>
+            <p>Five logic checks included 10,000 simulated restore cycles. No in-game FPS improvement has been measured.</p>
+          </details>
+        </div>
+        <div class="project-tags"><span class="tag">Forge 1.20.1</span><span class="tag">Java 17</span><span class="tag">Rendering</span></div>
+      </article>
+
+      <article class="project-card" id="gearwatch">
+        <div>
+          <div class="project-top">
+            <div class="project-name"><span class="project-icon" aria-hidden="true">🛡️</span><h3>GearWatch</h3></div>
+            <span class="badge badge-done">Client mod</span>
+          </div>
+          <a class="game-shot" href="gearwatch.png" target="_blank" rel="noopener" aria-label="View full GearWatch screenshot in a new tab">
+            <img src="gearwatch.png" width="1280" height="720" loading="lazy" alt="GearWatch in Minecraft — Equipment HUD">
+          </a>
+          <p class="project-desc">Track durability for both hands and all four armor slots. Color bars and warnings at 15% and 5% help players spot worn gear before it breaks.</p>
+          <details>
+            <summary>Demo &amp; testing</summary>
+            <code>/gearwatch</code>
+            <p>Toggle the overlay with a worn pickaxe equipped. The warning shows the number of durability points left when the slot reaches a worse condition.</p>
+            <p>Ten logic checks covered rounding, extreme values and warning thresholds. The HUD was checked in a local world. Other third-party overlays were not tested.</p>
+          </details>
+        </div>
+        <div class="project-tags"><span class="tag">Forge 1.20.1</span><span class="tag">Java 17</span><span class="tag">Equipment HUD</span></div>
+      </article>
     </div>
   </section>
 
